@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+
+/*
+  Two themes on one set of tokens. White with orange by default, a near-black
+  version behind the toggle. The orange fill always carries dark text.
+  "accent-ink" is the orange used for small text, darkened on white so it
+  stays readable.
+*/
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f5f5f3;
+  --ink: #111111;
+  --muted: #5f5f5c;
+  --line: #e2e2de;
+  --accent: #ff6a1a;
+  --accent-ink: #c2410c;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --surface: #151515;
+  --ink: #f2f2f0;
+  --muted: #a6a6a2;
+  --line: #2a2a2a;
+  --accent: #ff6a1a;
+  --accent-ink: #ff8a4c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: "Archivo Variable", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-stretch: 100%;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #111;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Heavy, wide headline face. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* Small mono labels. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Header bar: starts at the top, slides to the bottom of the screen once the
+   hero has scrolled away. */
+.site-nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 40;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.site-nav.is-docked {
+  transform: translateY(calc(100vh - 100%));
+  transform: translateY(calc(100dvh - 100%));
+}
+
+/* Hero entrance: one staggered sequence on load. */
+.hero-in {
+  animation: hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tech ticker. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Theme change: an orange panel sweeps across and the theme swaps behind it. */
+.theme-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--accent);
+  pointer-events: none;
+  animation: theme-sweep 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes theme-sweep {
+  0% {
+    transform: translateX(-101%);
+  }
+  45%,
+  55% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site-nav {
+    transition: none;
+  }
+  .hero-in {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

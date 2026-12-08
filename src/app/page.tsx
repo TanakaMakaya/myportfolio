@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { SiteNav } from "@/components/SiteNav";
@@ -13,8 +14,10 @@ export default function Home() {
         <Marquee />
         <section id="work" className="py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
-            <h2 className="display mb-10 text-5xl md:text-7xl">Selected work</h2>
-            <WorkSlideshow />
+            <Reveal as="h2" variant="mask" className="display mb-10 text-5xl md:text-7xl">Selected work</Reveal>
+            <Reveal delay={120}>
+              <WorkSlideshow />
+            </Reveal>
           </div>
         </section>
         <About />

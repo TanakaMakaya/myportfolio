@@ -1,29 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CountUp } from "./CountUp";
+import { Reveal } from "./Reveal";
 import { aboutStats, alsoWorkedWith, certifications, education, experience, moreWork, profile, skillGroups, timeline } from "@/content";
 
 function Title({ children }: { children: React.ReactNode }) {
-  return <h2 className="display text-5xl md:text-7xl">{children}</h2>;
+  return (
+    <Reveal as="h2" variant="mask" className="display text-5xl md:text-7xl">
+      {children}
+    </Reveal>
+  );
 }
 
 export function About() {
   return (
     <section id="about" className="border-t border-line py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-12 md:gap-12 md:px-8">
-        <div className="md:col-span-4">
+        <Reveal className="md:col-span-4">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
-            <Image
-              src="/tanaka.jpg"
-              alt="Tanaka Makaya at his desk, resting his chin on his hand and smiling."
-              fill
-              sizes="(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw"
-              className="object-cover"
-            />
+            <div data-fx-y="34" className="absolute inset-0">
+              <Image
+                src="/tanaka.jpg"
+                alt="Tanaka Makaya at his desk, resting his chin on his hand and smiling."
+                fill
+                sizes="(min-width: 1152px) 360px, (min-width: 768px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-        </div>
+        </Reveal>
         <div className="md:col-span-8">
           <Title>About</Title>
-          <div className="mt-8 max-w-[58ch] space-y-5 text-lg">
+          <Reveal delay={100} className="mt-8 max-w-[58ch] space-y-5 text-lg">
             <p>
               I&rsquo;m a full-stack developer in South Africa with {profile.yearsExperience} in web development.
               I started in 2022 as a part-time web developer, building front ends and WordPress sites for clients at Juuro, a company I co-founded. Since 2025 I have developed full time, building full-stack apps with Angular, Django and Next.js. I design in Figma before I write the code.
@@ -32,13 +40,13 @@ export function About() {
               Today I lead and mentor junior developers as a Full Stack Team Lead at Shaper, and I&rsquo;m building DriveBase and Autocare.
               I&rsquo;m finishing a BSc in Computer Science and looking for my next role, remote from anywhere.
             </p>
-          </div>
+          </Reveal>
           <dl className="mt-10 grid grid-cols-3 gap-4">
-            {aboutStats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-line p-4 md:p-5">
-                <dd className="display text-4xl text-accent-ink md:text-6xl">{s.value}</dd>
+            {aboutStats.map((s, i) => (
+              <Reveal key={s.label} delay={150 + i * 120} className="rounded-2xl border border-line p-4 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent md:p-5">
+                <dd className="display text-4xl text-accent-ink md:text-6xl"><CountUp value={s.value} /></dd>
                 <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>
@@ -54,18 +62,18 @@ export function Toolkit() {
         <Title>Toolkit</Title>
         <p className="mt-5 max-w-[52ch] text-muted">Where I used a tool on a project or at work, it is named next to it.</p>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
-          {skillGroups.map((g) => (
-            <div key={g.title}>
+          {skillGroups.map((g, gi) => (
+            <Reveal key={g.title} delay={(gi % 2) * 120}>
               <h3 className="display text-2xl">{g.title}</h3>
               <ul className="mt-4 divide-y divide-line border-y border-line">
                 {g.rows.map((r) => (
-                  <li key={r.skill} className="flex items-baseline justify-between gap-6 py-3">
+                  <li key={r.skill} className="flex items-baseline justify-between gap-6 py-3 transition-colors hover:text-accent-ink">
                     <span className="font-semibold">{r.skill}</span>
                     {r.usedIn && <span className="text-right text-sm text-muted">{r.usedIn}</span>}
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
         <p className="mt-10 max-w-[64ch] text-muted">Also worked with: {alsoWorkedWith}</p>
@@ -81,7 +89,7 @@ export function Timeline() {
         <Title>Experience</Title>
         <ol className="mt-12">
           {experience.map((e) => (
-            <li key={e.role + e.period} className="grid gap-4 border-t border-line py-8 md:grid-cols-12 md:gap-8">
+            <Reveal as="li" key={e.role + e.period} className="grid gap-4 border-t border-line py-8 md:grid-cols-12 md:gap-8">
               <p className="text-lg font-bold text-accent-ink md:col-span-3">{e.period}</p>
               <div className="md:col-span-4">
                 <h3 className="text-xl font-bold">{e.role}</h3>
@@ -92,14 +100,14 @@ export function Timeline() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-            </li>
+            </Reveal>
           ))}
         </ol>
 
-        <h3 className="display mt-20 text-4xl md:text-5xl">Projects, in order</h3>
+        <Reveal as="h3" variant="mask" className="display mt-20 text-4xl md:text-5xl">Projects, in order</Reveal>
         <ol className="mt-8 border-y border-line">
-          {timeline.map((t) => (
-            <li key={t.title} className="grid gap-1 border-b border-line py-5 last:border-b-0 md:grid-cols-12 md:gap-8">
+          {timeline.map((t, ti) => (
+            <Reveal as="li" delay={ti * 90} key={t.title} className="grid gap-1 border-b border-line py-5 last:border-b-0 md:grid-cols-12 md:gap-8">
               <p className="font-bold text-accent-ink md:col-span-3">{t.period}</p>
               <p className="font-bold md:col-span-4">
                 {t.slug ? (
@@ -111,7 +119,7 @@ export function Timeline() {
                 )}
               </p>
               <p className="text-muted md:col-span-5">{t.text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -123,7 +131,7 @@ export function Education() {
   return (
     <section id="education" className="border-t border-line bg-surface py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-14 px-4 md:grid-cols-2 md:px-8">
-        <div>
+        <Reveal>
           <Title>Education</Title>
           <ul className="mt-8 divide-y divide-line border-y border-line">
             {education.map((e) => (
@@ -133,8 +141,8 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={140}>
           <Title>Certifications</Title>
           <ul className="mt-8 divide-y divide-line border-y border-line">
             {certifications.map((c) => (
@@ -144,7 +152,7 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -157,7 +165,7 @@ export function MoreWork() {
         <Title>More work</Title>
         <div className="mt-12 space-y-14">
           {moreWork.map((g) => (
-            <div key={g.title}>
+            <Reveal key={g.title}>
               <h3 className="display text-2xl">{g.title}</h3>
               <ul className="mt-4 divide-y divide-line border-y border-line">
                 {g.rows.map((r) => (
@@ -179,7 +187,7 @@ export function MoreWork() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -191,16 +199,18 @@ export function Contact() {
   return (
     <footer id="contact" className="border-t border-line bg-accent py-20 text-[#111] md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
-        <h2 className="display text-[clamp(3rem,10vw,8rem)]">Let&rsquo;s talk.</h2>
+        <Reveal as="h2" variant="mask" className="display text-[clamp(3rem,10vw,8rem)]">Let&rsquo;s talk.</Reveal>
         <p className="mt-6 max-w-[48ch] text-lg">
           I&rsquo;m looking for a remote developer role. Email is the fastest way to reach me.
         </p>
-        <a
-          href={`mailto:${profile.email}`}
-          className="mt-8 inline-block break-all rounded-full bg-[#111] px-7 py-4 text-lg font-semibold text-white transition-transform hover:-translate-y-0.5 md:text-2xl"
-        >
-          {profile.email}
-        </a>
+        <Reveal delay={150}>
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-8 inline-block break-all rounded-full bg-[#111] px-7 py-4 text-lg font-semibold text-white transition-transform hover:-translate-y-0.5 md:text-2xl"
+          >
+            {profile.email}
+          </a>
+        </Reveal>
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold">
           <li><a className="underline underline-offset-4" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a className="underline underline-offset-4" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>

@@ -84,11 +84,12 @@ export const featured: Project[] = [
     overview:
       "Autocare keeps a vehicle's whole service history in one place. The first screen invites you to log oil changes, brakes, tyres and repairs, and you can sign in or create an account from there.",
     built: [
-      "A mobile app with sign-in and account creation.",
+      "A mobile app built with Angular and Django.",
+      "Sign-in and account creation.",
       "Logging for oil changes, brakes, tyres and repairs.",
       "Tracking for service history, costs, documents and renewal dates.",
     ],
-    stack: [],
+    stack: ["Angular", "Django"],
     code: {
       label: "View the code",
       href: "https://github.com/TanakaMakaya/Autocare",
@@ -287,7 +288,7 @@ export const moreWork: { title: string; rows: WorkRow[] }[] = [
 ];
 
 export const aboutStats = [
-  { value: "4+", label: "Years of experience" },
+  { value: "4+", label: "Years in web development" },
   { value: "3", label: "Sites built end to end" },
   { value: "2", label: "Apps in progress" },
 ];
@@ -299,7 +300,7 @@ export const skillGroups: {
   {
     title: "Front end",
     rows: [
-      { skill: "Angular", usedIn: "DriveBase, Juuro" },
+      { skill: "Angular", usedIn: "DriveBase, Autocare, Juuro" },
       { skill: "Next.js", usedIn: "To Nations Tours" },
       { skill: "React", usedIn: "Autograder dashboard at Shaper" },
       { skill: "TypeScript", usedIn: "DriveBase, To Nations Tours" },
@@ -309,7 +310,7 @@ export const skillGroups: {
   {
     title: "Back end and data",
     rows: [
-      { skill: "Django and Python", usedIn: "DriveBase" },
+      { skill: "Django and Python", usedIn: "DriveBase, Autocare" },
       { skill: "Payload CMS", usedIn: "To Nations Tours" },
       { skill: "PostgreSQL, Supabase" },
       { skill: "Java, Spring Boot" },
@@ -397,15 +398,6 @@ export const experience: {
       "Facilitated stand-ups, sprint planning and retrospectives.",
     ],
   },
-  {
-    role: "Paralegal and Legal Administrator",
-    company: "Sowiso Consultants, Alberton",
-    period: "2016 to 2022",
-    points: [
-      "Prepared and proofread legal documents and managed records and administration.",
-      "Coordinated office operations and compliance documentation.",
-    ],
-  },
 ];
 
 export const education: { title: string; where: string; when: string }[] = [
@@ -413,7 +405,6 @@ export const education: { title: string; where: string; when: string }[] = [
   { title: "Associate Degree, Computer Science", where: "University of the People", when: "Completed 2025" },
   { title: "Backend Web Development", where: "ALX", when: "2025" },
   { title: "Cloud Computing", where: "ALX", when: "2024" },
-  { title: "Paralegal Practitioner", where: "University of Cape Town", when: "2022" },
 ];
 
 export const certifications: { title: string; when: string }[] = [

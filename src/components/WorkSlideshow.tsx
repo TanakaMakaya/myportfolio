@@ -43,7 +43,7 @@ export function WorkSlideshow() {
               alt={p.image.alt}
               fill
               sizes="(min-width: 1152px) 640px, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              className="slide-in object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex h-full flex-col justify-end p-6 md:p-8">
@@ -53,7 +53,7 @@ export function WorkSlideshow() {
           )}
         </Link>
 
-        <div className="flex flex-col md:col-span-5" aria-live="polite">
+        <div key={p.slug} className="slide-in flex flex-col md:col-span-5" aria-live="polite">
           <p className="label text-accent-ink">
             {[p.year, p.status].filter(Boolean).join(" · ")}
           </p>

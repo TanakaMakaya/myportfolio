@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { ScrollEffects } from "@/components/ScrollEffects";
 import { profile } from "@/content";
 
 const siteUrl =
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeScript = `try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`;
+const themeScript = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -61,6 +62,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <ScrollEffects />
         {children}
         <script
           type="application/ld+json"

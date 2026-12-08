@@ -12,11 +12,13 @@ export function Hero() {
         </p>
         <h1 className="display mt-5 text-[clamp(3.6rem,13.5vw,11.5rem)]">
           <span className="hero-in block" style={delay(100)}>
-            {profile.firstName}
+            <span data-fx-x="-0.22" className="inline-block">{profile.firstName}</span>
           </span>
           <span className="hero-in block" style={delay(220)}>
-            {profile.lastName}
-            <span className="text-accent">.</span>
+            <span data-fx-x="0.14" className="inline-block">
+              {profile.lastName}
+              <span className="text-accent">.</span>
+            </span>
           </span>
         </h1>
 
@@ -43,18 +45,21 @@ export function Hero() {
             {heroTiles.map((t, i) => (
               <li
                 key={t.src}
-                className={`relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-surface ${
+                className={`tile-float relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-surface ${
                   i === 1 ? "md:-translate-y-6" : ""
                 }`}
+                style={{ animationDelay: `${i * 1.3}s` }}
               >
-                <Image
-                  src={t.src}
-                  alt={t.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1152px) 330px, 30vw"
-                  className="object-cover"
-                />
+                <div data-fx-y={22 + i * 8} className="absolute inset-0">
+                  <Image
+                    src={t.src}
+                    alt={t.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1152px) 330px, 30vw"
+                    className="object-cover"
+                  />
+                </div>
               </li>
             ))}
           </ul>

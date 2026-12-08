@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "routes": {
+    "/projects/drivebase": {},
+    "/projects/autocare": {},
+    "/projects/to-nations-tours": {},
+    "/projects/external-peace-funerals": {},
+    "/projects/creative-garden-shaper": {}
+  },
+  "dynamicRoutes": {
+    "/projects/[slug]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/projects/[slug]",
+      "routeRegex": "^\\/projects\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
+  "notFoundRoutes": []
+}
